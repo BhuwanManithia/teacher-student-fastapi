@@ -5,11 +5,17 @@ import jwt
 import bcrypt
 from datetime import datetime, timedelta
 
+import os
+from dotenv import load_dotenv
+# ... baaki imports same rahenge ...
+
+load_dotenv()
+
 from database import get_session
 from models import Teacher, TeacherLogin
 
 # --- JWT Settings ---
-SECRET_KEY = "mera-super-secret-key-12345"
+SECRET_KEY = os.getenv("SECRET_KEY")
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 30
 

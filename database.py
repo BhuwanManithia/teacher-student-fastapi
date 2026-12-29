@@ -1,10 +1,11 @@
 from sqlmodel import Session, create_engine
+import os
+from dotenv import load_dotenv
 
-DATABASE_URL = (
-    "mssql+pyodbc://@localhost/death"
-    "?driver=ODBC+Driver+17+for+SQL+Server"
-    "&trusted_connection=yes"
-)
+
+load_dotenv()
+
+DATABASE_URL = os.getenv("DATABASE_URL")
 
 engine = create_engine(DATABASE_URL)
 
